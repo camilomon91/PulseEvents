@@ -1,9 +1,94 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="false" userDefinedModelVersionIdentifier="">
-    <entity name="Item" representedClassName="Item" syncable="YES" codeGenerationType="class">
-        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24512" systemVersion="25D2128" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="Event" representedClassName="Event" syncable="YES" codeGenerationType="class">
+        <attribute name="address" optional="YES" attributeType="String"/>
+        <attribute name="category" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="details" optional="YES" attributeType="String"/>
+        <attribute name="endDate" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="String" usesScalarValueType="NO"/>
+        <attribute name="isActive" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="locationName" optional="YES" attributeType="String"/>
+        <attribute name="startDate" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="title" attributeType="String"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="orders" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Order" inverseName="event" inverseEntity="Order"/>
+        <relationship name="seller" maxCount="1" deletionRule="Nullify" destinationEntity="UserProfile" inverseName="events" inverseEntity="UserProfile"/>
+        <relationship name="tickets" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Ticket" inverseName="event" inverseEntity="Ticket"/>
+        <relationship name="ticketTypes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="TicketType" inverseName="event" inverseEntity="TicketType"/>
+    </entity>
+    <entity name="Interest" representedClassName="Interest" syncable="YES" codeGenerationType="class">
+        <attribute name="id" attributeType="String" usesScalarValueType="NO"/>
+        <attribute name="name" attributeType="String"/>
+        <relationship name="user" maxCount="1" deletionRule="Nullify" destinationEntity="UserProfile" inverseName="interests" inverseEntity="UserProfile"/>
+    </entity>
+    <entity name="Order" representedClassName="Order" syncable="YES" codeGenerationType="class">
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="currencyCode" attributeType="String"/>
+        <attribute name="id" attributeType="String" usesScalarValueType="NO"/>
+        <attribute name="paymentIntentId" optional="YES" attributeType="String"/>
+        <attribute name="statusRaw" attributeType="String"/>
+        <attribute name="totalCents" attributeType="Integer 64" usesScalarValueType="YES"/>
+        <relationship name="buyer" maxCount="1" deletionRule="Nullify" destinationEntity="UserProfile" inverseName="orders" inverseEntity="UserProfile"/>
+        <relationship name="event" maxCount="1" deletionRule="Nullify" destinationEntity="Event" inverseName="orders" inverseEntity="Event"/>
+        <relationship name="tickets" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Ticket" inverseName="order" inverseEntity="Ticket"/>
+    </entity>
+    <entity name="SellerProfile" representedClassName="SellerProfile" syncable="YES" codeGenerationType="class">
+        <attribute name="category" optional="YES" attributeType="String"/>
+        <attribute name="id" attributeType="String" usesScalarValueType="NO"/>
+        <attribute name="organizationDescription" optional="YES" attributeType="String"/>
+        <attribute name="organizationName" attributeType="String"/>
+        <relationship name="user" maxCount="1" deletionRule="Nullify" destinationEntity="UserProfile" inverseName="sellerProfile" inverseEntity="UserProfile"/>
+    </entity>
+    <entity name="Ticket" representedClassName="Ticket" syncable="YES" codeGenerationType="class">
+        <attribute name="buyerId" optional="YES" attributeType="String"/>
+        <attribute name="code" attributeType="String"/>
+        <attribute name="disabledAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="eventIdRaw" optional="YES" attributeType="String"/>
+        <attribute name="eventTitle" optional="YES" attributeType="String"/>
+        <attribute name="id" attributeType="String" usesScalarValueType="NO"/>
+        <attribute name="issuedAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="orderIdRaw" optional="YES" attributeType="String"/>
+        <attribute name="sellerId" optional="YES" attributeType="String"/>
+        <attribute name="statusRaw" attributeType="String"/>
+        <attribute name="ticketTypeIdRaw" optional="YES" attributeType="String"/>
+        <attribute name="ticketTypeName" optional="YES" attributeType="String"/>
+        <relationship name="event" maxCount="1" deletionRule="Nullify" destinationEntity="Event" inverseName="tickets" inverseEntity="Event"/>
+        <relationship name="order" maxCount="1" deletionRule="Nullify" destinationEntity="Order" inverseName="tickets" inverseEntity="Order"/>
+        <relationship name="ticketType" maxCount="1" deletionRule="Nullify" destinationEntity="TicketType" inverseName="tickets" inverseEntity="TicketType"/>
+    </entity>
+    <entity name="TicketType" representedClassName="TicketType" syncable="YES" codeGenerationType="class">
+        <attribute name="capacity" attributeType="Integer 32" usesScalarValueType="YES"/>
+        <attribute name="currencyCode" attributeType="String"/>
+        <attribute name="id" attributeType="String" usesScalarValueType="NO"/>
+        <attribute name="name" attributeType="String"/>
+        <attribute name="priceCents" attributeType="Integer 64" usesScalarValueType="YES"/>
+        <attribute name="remaining" attributeType="Integer 32" usesScalarValueType="YES"/>
+        <attribute name="salesEnd" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="salesStart" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="event" maxCount="1" deletionRule="Nullify" destinationEntity="Event" inverseName="ticketTypes" inverseEntity="Event"/>
+        <relationship name="tickets" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Ticket" inverseName="ticketType" inverseEntity="Ticket"/>
+    </entity>
+    <entity name="UserProfile" representedClassName="UserProfile" syncable="YES" codeGenerationType="class">
+        <attribute name="birthDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="displayName" optional="YES" attributeType="String"/>
+        <attribute name="email" attributeType="String"/>
+        <attribute name="id" attributeType="String" usesScalarValueType="NO"/>
+        <attribute name="roleRaw" attributeType="String"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="events" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Event" inverseName="seller" inverseEntity="Event"/>
+        <relationship name="interests" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Interest" inverseName="user" inverseEntity="Interest"/>
+        <relationship name="orders" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Order" inverseName="buyer" inverseEntity="Order"/>
+        <relationship name="sellerProfile" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="SellerProfile" inverseName="user" inverseEntity="SellerProfile"/>
     </entity>
     <elements>
-        <element name="Item" positionX="-63" positionY="-18" width="128" height="44"/>
+        <element name="Event" positionX="-63" positionY="-18" width="128" height="239"/>
+        <element name="Interest" positionX="-54" positionY="72" width="128" height="104"/>
+        <element name="Order" positionX="-54" positionY="198" width="128" height="179"/>
+        <element name="SellerProfile" positionX="-54" positionY="324" width="128" height="119"/>
+        <element name="Ticket" positionX="-54" positionY="468" width="128" height="149"/>
+        <element name="TicketType" positionX="72" positionY="468" width="128" height="179"/>
+        <element name="UserProfile" positionX="-180" positionY="72" width="128" height="194"/>
     </elements>
 </model>

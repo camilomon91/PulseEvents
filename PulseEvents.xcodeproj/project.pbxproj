@@ -6,7 +6,21 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		FE069F1E2F5FB71E00F120C8 /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = FE069F1D2F5FB71E00F120C8 /* StripePaymentSheet */; };
+		FEF176752F5F9D2200AFDE1D /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = FEF176742F5F9D2200AFDE1D /* FirebaseAuth */; };
+		FEF176772F5F9D2200AFDE1D /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = FEF176762F5F9D2200AFDE1D /* FirebaseCore */; };
+		FEF176792F5F9D2200AFDE1D /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = FEF176782F5F9D2200AFDE1D /* FirebaseDatabase */; };
+		FEF1767B2F5F9D2200AFDE1D /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = FEF1767A2F5F9D2200AFDE1D /* FirebaseFirestore */; };
+		FEF1767D2F5F9D2200AFDE1D /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = FEF1767C2F5F9D2200AFDE1D /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		FE069F292F5FBDAB00F120C8 /* package.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = package.json; sourceTree = "<group>"; };
+		FE069F2A2F5FBDAB00F120C8 /* server.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = server.js; sourceTree = "<group>"; };
+		FE069F2B2F5FBDAB00F120C8 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		FE069F2C2F5FBDAB00F120C8 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		FE069F2E2F5FC07900F120C8 /* .env */ = {isa = PBXFileReference; lastKnownFileType = text; path = .env; sourceTree = "<group>"; };
 		FEF1765E2F5F9BE300AFDE1D /* PulseEvents.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PulseEvents.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -23,17 +37,36 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FEF176792F5F9D2200AFDE1D /* FirebaseDatabase in Frameworks */,
+				FEF1767B2F5F9D2200AFDE1D /* FirebaseFirestore in Frameworks */,
+				FEF176772F5F9D2200AFDE1D /* FirebaseCore in Frameworks */,
+				FEF1767D2F5F9D2200AFDE1D /* FirebaseStorage in Frameworks */,
+				FE069F1E2F5FB71E00F120C8 /* StripePaymentSheet in Frameworks */,
+				FEF176752F5F9D2200AFDE1D /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		FE069F282F5FBD8800F120C8 /* Backend */ = {
+			isa = PBXGroup;
+			children = (
+				FE069F292F5FBDAB00F120C8 /* package.json */,
+				FE069F2A2F5FBDAB00F120C8 /* server.js */,
+				FE069F2B2F5FBDAB00F120C8 /* README.md */,
+				FE069F2C2F5FBDAB00F120C8 /* .gitignore */,
+				FE069F2E2F5FC07900F120C8 /* .env */,
+			);
+			path = Backend;
+			sourceTree = "<group>";
+		};
 		FEF176552F5F9BE300AFDE1D = {
 			isa = PBXGroup;
 			children = (
 				FEF176602F5F9BE300AFDE1D /* PulseEvents */,
 				FEF1765F2F5F9BE300AFDE1D /* Products */,
+				FE069F282F5FBD8800F120C8 /* Backend */,
 			);
 			sourceTree = "<group>";
 		};
@@ -65,6 +98,12 @@
 			);
 			name = PulseEvents;
 			packageProductDependencies = (
+				FEF176742F5F9D2200AFDE1D /* FirebaseAuth */,
+				FEF176762F5F9D2200AFDE1D /* FirebaseCore */,
+				FEF176782F5F9D2200AFDE1D /* FirebaseDatabase */,
+				FEF1767A2F5F9D2200AFDE1D /* FirebaseFirestore */,
+				FEF1767C2F5F9D2200AFDE1D /* FirebaseStorage */,
+				FE069F1D2F5FB71E00F120C8 /* StripePaymentSheet */,
 			);
 			productName = PulseEvents;
 			productReference = FEF1765E2F5F9BE300AFDE1D /* PulseEvents.app */;
@@ -94,6 +133,10 @@
 			);
 			mainGroup = FEF176552F5F9BE300AFDE1D;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FEF176732F5F9D2200AFDE1D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				FE069F1C2F5FB71E00F120C8 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = FEF1765F2F5F9BE300AFDE1D /* Products */;
 			projectDirPath = "";
@@ -251,11 +294,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = QL9MEXY924;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "PulseEvents uses the camera to scan ticket QR codes at check-in.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PulseEvents uses your photo library so sellers can add event images.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -268,6 +314,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = camilo.PulseEvents;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -283,11 +330,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = QL9MEXY924;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "PulseEvents uses the camera to scan ticket QR codes at check-in.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PulseEvents uses your photo library so sellers can add event images.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -300,6 +350,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = camilo.PulseEvents;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -332,6 +383,58 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FE069F1C2F5FB71E00F120C8 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stripe/stripe-ios-spm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 25.7.1;
+			};
+		};
+		FEF176732F5F9D2200AFDE1D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FE069F1D2F5FB71E00F120C8 /* StripePaymentSheet */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FE069F1C2F5FB71E00F120C8 /* XCRemoteSwiftPackageReference "stripe-ios-spm" */;
+			productName = StripePaymentSheet;
+		};
+		FEF176742F5F9D2200AFDE1D /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FEF176732F5F9D2200AFDE1D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		FEF176762F5F9D2200AFDE1D /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FEF176732F5F9D2200AFDE1D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		FEF176782F5F9D2200AFDE1D /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FEF176732F5F9D2200AFDE1D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		FEF1767A2F5F9D2200AFDE1D /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FEF176732F5F9D2200AFDE1D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		FEF1767C2F5F9D2200AFDE1D /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FEF176732F5F9D2200AFDE1D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = FEF176562F5F9BE300AFDE1D /* Project object */;
 }

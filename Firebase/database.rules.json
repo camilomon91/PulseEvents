@@ -1,0 +1,91 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "role": {
+          ".validate": "newData.isString() && (newData.val() === 'buyer' || newData.val() === 'seller')"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length > 3"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    },
+    "events": {
+      ".indexOn": [
+        "sellerId",
+        "startDate",
+        "isActive"
+      ],
+      "$eventId": {
+        ".read": "data.child('isActive').val() === true || (auth != null && data.child('sellerId').val() === auth.uid)",
+        ".write": "auth != null && ( (!data.exists() && newData.child('sellerId').val() === auth.uid) || (data.exists() && data.child('sellerId').val() === auth.uid) )",
+        "ticketTypes": {
+          "$ticketTypeId": {
+            "remaining": {
+              ".write": "auth != null && newData.isNumber() && newData.val() >= 0"
+            }
+          }
+        }
+      }
+    },
+    "ordersByUser": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "ordersBySeller": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null"
+      }
+    },
+    "orders": {
+      ".indexOn": [
+        "buyerId",
+        "sellerId",
+        "eventId",
+        "status"
+      ],
+      "$orderId": {
+        ".read": "auth != null && (data.child('buyerId').val() === auth.uid || data.child('sellerId').val() === auth.uid)",
+        ".write": "auth != null && ( (!data.exists() && newData.child('buyerId').val() === auth.uid) || (data.exists() && (data.child('buyerId').val() === auth.uid || data.child('sellerId').val() === auth.uid)) )"
+      }
+    },
+    "tickets": {
+      ".indexOn": [
+        "code",
+        "orderId",
+        "buyerId",
+        "sellerId",
+        "status"
+      ],
+      "$ticketId": {
+        ".read": "auth != null && (data.child('buyerId').val() === auth.uid || data.child('sellerId').val() === auth.uid)",
+        ".write": "auth != null && ( (!data.exists() && newData.child('buyerId').val() === auth.uid) || (data.exists() && (data.child('buyerId').val() === auth.uid || data.child('sellerId').val() === auth.uid)) )"
+      }
+    },
+    "ticketsByUser": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null"
+      }
+    },
+    "ticketsBySeller": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null"
+      }
+    }
+  }
+}
